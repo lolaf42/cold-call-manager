@@ -1,0 +1,65 @@
+{
+  "name": "cold-call-manager",
+  "version": "0.1.0",
+  "description": "B2B Cold Call Automation",
+  "homepage": "https://github.com/lolaf42/cold-call-manager",
+  "author": {
+    "name": "Paul",
+    "email": "pabesch@web.de"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "node launch.js",
+    "postinstall": "electron-builder install-app-deps",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3"
+  },
+  "devDependencies": {
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3",
+    "electron-rebuild": "^3.2.9",
+    "playwright-core": "^1.60.0"
+  },
+  "build": {
+    "appId": "de.coldcall.manager",
+    "productName": "Cold Call Manager",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "db.js",
+      "launch.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "api/**",
+      "node_modules/**"
+    ],
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Office",
+      "desktop": {
+        "StartupNotify": "true"
+      }
+    },
+    "deb": {
+      "depends": ["libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0", "libuuid1", "libsecret-1-0"]
+    },
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

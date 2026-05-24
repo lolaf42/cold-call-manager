@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cold Call Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <span class="logo">📞</span>
+    Cold Call Manager
+  </div>
+  <nav>
+    <button class="tab-btn active" data-tab="companies">Firmen</button>
+    <button class="tab-btn" data-tab="calls">Anrufe</button>
+    <button class="tab-btn" data-tab="settings">Einstellungen</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ── Firmen ── -->
+  <div id="tab-companies" class="tab-content active">
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Gesamt</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-not-contacted">0</span>
+        <span class="stat-label">Nicht kontaktiert</span>
+      </div>
+      <div class="stat-card stat-blue">
+        <span class="stat-value" id="stat-in-progress">0</span>
+        <span class="stat-label">In Bearbeitung</span>
+      </div>
+      <div class="stat-card stat-green">
+        <span class="stat-value" id="stat-interested">0</span>
+        <span class="stat-label">Interessiert</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="btn-add-company">+ Neue Firma</button>
+      <button id="btn-import-csv">CSV Import</button>
+      <input type="file" id="csv-file-input" accept=".csv" style="display:none">
+      <input type="search" id="search-companies" placeholder="Firmen suchen…">
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Firma</th>
+            <th>Telefon</th>
+            <th>Branche</th>
+            <th>Region</th>
+            <th>Status</th>
+            <th>Aktionen</th>
+          </tr>
+        </thead>
+        <tbody id="companies-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Anrufe ── -->
+  <div id="tab-calls" class="tab-content">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Datum / Uhrzeit</th>
+            <th>Firma</th>
+            <th>Dauer</th>
+            <th>Status</th>
+            <th>Ergebnis</th>
+            <th>Transkript</th>
+          </tr>
+        </thead>
+        <tbody id="calls-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Einstellungen ── -->
+  <div id="tab-settings" class="tab-content">
+    <div class="settings-card">
+      <h2>API & Gesprächsskript</h2>
+      <form id="settings-form">
+        <div class="form-group">
+          <label>Anruf-Anbieter</label>
+          <select name="provider" id="provider-select">
+            <option value="mock">🔧 Mock (Testmodus)</option>
+            <option value="famulor">Famulor.io</option>
+          </select>
+        </div>
+        <div class="form-group" id="apikey-group">
+          <label>API Key</label>
+          <input type="password" name="api_key" placeholder="API Key eingeben…">
+        </div>
+        <div class="form-group">
+          <label>Gesprächsskript</label>
+          <textarea name="script" rows="7" placeholder="Gesprächsskript eingeben…"></textarea>
+          <p class="form-hint">Nutze <strong>[Firmenname]</strong> als Platzhalter – wird beim Anruf ersetzt.</p>
+        </div>
+        <button type="submit" class="btn-save">Einstellungen speichern</button>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Modals ── -->
+<div id="modal-backdrop" class="hidden">
+
+  <!-- Company Modal -->
+  <div id="modal-company" class="modal">
+    <div class="modal-header">
+      <h2 id="modal-company-title">Neue Firma</h2>
+      <button class="btn-modal-close" id="btn-close-company">✕</button>
+    </div>
+    <div class="form-body">
+      <form id="company-form">
+        <input type="hidden" name="id">
+        <div class="form-group">
+          <label>Firmenname <span class="label-required">*</span></label>
+          <input type="text" name="name" required placeholder="Mustermann GmbH">
+        </div>
+        <div class="form-group">
+          <label>Telefonnummer <span class="label-required">*</span></label>
+          <input type="tel" name="phone" required placeholder="+49 89 1234567">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Branche</label>
+            <input type="text" name="industry" placeholder="z. B. Produktion">
+          </div>
+          <div class="form-group">
+            <label>Region</label>
+            <input type="text" name="region" placeholder="z. B. Bayern">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notizen</label>
+          <textarea name="notes" rows="3" placeholder="Interne Notizen…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="btn-cancel-company">Abbrechen</button>
+          <button type="submit" class="btn-primary">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Transcript Modal -->
+  <div id="modal-transcript" class="modal hidden">
+    <div class="modal-header">
+      <h2>Gesprächstranskript</h2>
+      <button class="btn-modal-close" id="btn-close-transcript">✕</button>
+    </div>
+    <div id="transcript-content"></div>
+  </div>
+
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
