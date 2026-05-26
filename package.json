@@ -1,6 +1,6 @@
 {
   "name": "cold-call-manager",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "B2B Cold Call Automation",
   "homepage": "https://github.com/lolaf42/cold-call-manager",
   "author": {
@@ -44,6 +44,7 @@
     "linux": {
       "target": ["AppImage", "deb"],
       "category": "Office",
+      "executableArgs": ["--no-sandbox", "--password-store=basic", "--disable-dev-shm-usage"],
       "desktop": {
         "StartupNotify": "true"
       }
